@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>{% block title %}PsycheAI{% endblock %}</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,400&family=DM+Mono:wght@400;500&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="/static/style.css"/>
+</head>
+<body>
+<div class="bg-blobs">
+  <div class="blob blob-1"></div>
+  <div class="blob blob-2"></div>
+  <div class="blob blob-3"></div>
+</div>
+
+<nav class="navbar">
+  <div class="nav-inner">
+    <a href="/" class="logo">
+      <span class="logo-mark">PsycheAI</span>
+      <span class="logo-sub">XAI Personality</span>
+    </a>
+    <div class="nav-links">
+      <a href="/" class="nav-link {% if request.path == '/' %}active{% endif %}">Home</a>
+      <a href="/analysis" class="nav-link {% if request.path == '/analysis' %}active{% endif %}">Text Analysis</a>
+      <a href="/quiz" class="nav-link {% if request.path == '/quiz' %}active{% endif %}">Quiz</a>
+      <a href="/openended" class="nav-link {% if request.path == '/openended' %}active{% endif %}">Open-ended</a>
+      <a href="/results" class="nav-link {% if request.path == '/results' %}active{% endif %}">My Results</a>
+      <a href="/dashboard" class="nav-link {% if request.path == '/dashboard' %}active{% endif %}">Dashboard</a>
+    </div>
+    <div class="header-badge">
+      <div class="pulse-dot"></div>
+      Live · SHAP
+    </div>
+  </div>
+</nav>
+
+<div class="container">
+{% block content %}{% endblock %}
+</div>
+
+<script src="/static/app.js"></script>
+{% block scripts %}{% endblock %}
+</body>
+</html>

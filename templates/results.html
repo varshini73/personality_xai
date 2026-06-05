@@ -1,0 +1,191 @@
+{% extends "base.html" %}
+{% block title %}My Results — PsycheAI{% endblock %}
+{% block content %}
+
+{% if not result %}
+<div class="no-result-state">
+  <div class="no-result-icon">🧠</div>
+  <h2>No results yet</h2>
+  <p>Complete a Text Analysis, Quiz, or Open-ended assessment first. Your most recent result will appear here.</p>
+  <div class="no-result-actions">
+    <a href="/analysis" class="btn-analyze" style="text-decoration:none;display:inline-flex;padding:14px 28px">Try Text Analysis</a>
+    <a href="/quiz" class="btn-clear" style="text-decoration:none;display:inline-flex;padding:14px 22px">Take the Quiz</a>
+  </div>
+</div>
+
+{% else %}
+
+<!-- ── HERO RESULT ── -->
+<div class="results-hero">
+  <div class="results-hero-left">
+    <div class="banner-label">Your Personality Type</div>
+    <div class="personality-type-xl {{ result.personality }}">{{ result.personality }}</div>
+    <div class="confidence-row">
+      <span class="conf-label">Model confidence</span>
+      <span class="conf-value">{{ result.confidence }}%</span>
+    </div>
+    <p class="personality-desc-text">{{ result.description }}</p>
+  </div>
+  <div class="results-hero-right">
+    <div class="type-graphic {{ result.personality }}">
+      {% if result.personality == 'Introvert' %}🌙{% elif result.personality == 'Extrovert' %}☀️{% else %}🌗{% endif %}
+    </div>
+  </div>
+</div>
+
+<!-- ── WHY SECTION ── -->
+<div class="why-section">
+  <div class="why-header">
+    <span class="section-badge">Explanation</span>
+    <h2>Why <em>{{ result.personality }}</em>?</h2>
+  </div>
+  <div class="why-primary-box">
+    <div class="why-quote-mark">"</div>
+    <p>{{ result.why.primary_reason }}</p>
+  </div>
+  <div class="trait-insights-grid">
+    {% for insight in result.why.trait_insights %}
+    <div class="trait-insight-card">
+      <div class="trait-insight-header">
+        <span class="trait-insight-icon">{{ insight.icon }}</span>
+        <div>
+          <div class="trait-insight-name">{{ insight.trait }}</div>
+          <div class="trait-insight-level level-{{ insight.level | lower }}">{{ insight.level }}</div>
+        </div>
+      </div>
+      <p class="trait-insight-text">{{ insight.insight }}</p>
+    </div>
+    {% endfor %}
+  </div>
+</div>
+
+<!-- ── BIG FIVE VISUALIZATION ── -->
+<div class="bigfive-section">
+  <div class="why-header">
+    <span class="section-badge">Big Five Traits</span>
+    <h2>Your <em>OCEAN</em> Profile</h2>
+  </div>
+  <div class="bigfive-grid">
+    {% set trait_data = [
+      ('Openness', result.big_five.Openness, '#60d0f0', 'Curiosity, creativity, and openness to new experiences'),
+      ('Conscientiousness', result.big_five.Conscientiousness, '#c8f060', 'Organization, discipline, and goal-directed behavior'),
+      ('Extraversion', result.big_five.Extraversion, '#f0c060', 'Sociability, assertiveness, and energy from social interaction'),
+      ('Agreeableness', result.big_five.Agreeableness, '#b060f0', 'Empathy, cooperation, and consideration for others'),
+      ('Neuroticism', result.big_five.Neuroticism, '#f06060', 'Emotional sensitivity and tendency to experience negative emotions'),
+    ] %}
+    {% for trait, score, color, desc in trait_data %}
+    <div class="bigfive-card">
+      <div class="bigfive-card-header">
+        <div>
+          <div class="bigfive-trait-name">{{ trait }}</div>
+          <div class="bigfive-trait-desc">{{ desc }}</div>
+        </div>
+        <div class="bigfive-score" style="color:{{ color }};">{{ score }}%</div>
+      </div>
+      <div class="bigfive-bar-track">
+        <div class="bigfive-bar-fill" style="width:{{ score }}%; background-color:{{ color }};"></div>
+      </div>
+      <div class="bigfive-bar-labels">
+        <span>Low</span>
+        <span>{% if score >= 70 %}High{% elif score >= 45 %}Moderate{% else %}Low{% endif %}</span>
+        <span>High</span>
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+</div>
+
+<!-- ── PROBABILITY BREAKDOWN (if available) ── -->
+{% if result.probabilities %}
+<div class="bigfive-section">
+  <div class="why-header">
+    <span class="section-badge">Prediction Breakdown</span>
+    <h2>Probability <em>Distribution</em></h2>
+  </div>
+  <div class="bigfive-grid">
+    {% for cls, prob in result.probabilities.items() %}
+    <div class="bigfive-card">
+      <div class="bigfive-card-header">
+        <div class="bigfive-trait-name">{{ cls }}</div>
+        <div class="bigfive-score" style="color:{% if cls == 'Introvert' %}#60d0f0{% elif cls == 'Extrovert' %}#f0c060{% else %}#f060c8{% endif %};">{{ prob }}%</div>
+      </div>
+      <div class="bigfive-bar-track">
+        <div class="bigfive-bar-fill" style="width:{{ prob }}%; background-color:{% if cls == 'Introvert' %}#60d0f0{% elif cls == 'Extrovert' %}#f0c060{% else %}#f060c8{% endif %};"></div>
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+</div>
+{% endif %}
+
+<!-- ── SHAP SECTION (if available) ── -->
+{% if result.has_shap and result.top_positive_words %}
+<div class="shap-results-section">
+  <div class="why-header">
+    <span class="section-badge">SHAP Explainability</span>
+    <h2>Words that <em>shaped</em> this prediction</h2>
+  </div>
+  <div class="shap-two-col">
+    <div class="shap-col">
+      <div class="shap-col-header pos">↑ Strongly supported prediction</div>
+      <div class="shap-pills-large">
+        {% for word, val in result.top_positive_words[:12] %}
+        <span class="shap-pill-lg pos" title="SHAP value: {{ '%.4f'|format(val) }}">{{ word }}</span>
+        {% endfor %}
+      </div>
+    </div>
+    <div class="shap-col">
+      <div class="shap-col-header neg">↓ Worked against prediction</div>
+      <div class="shap-pills-large">
+        {% for word, val in result.top_negative_words[:12] %}
+        <span class="shap-pill-lg neg" title="SHAP value: {{ '%.4f'|format(val) }}">{{ word }}</span>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+
+  <!-- Annotated Text -->
+  {% if result.annotated_words %}
+  <div class="annotated-block">
+    <div class="annotated-header">
+      <span>Annotated Input Text</span>
+      <div class="shap-legend">
+        <span class="legend-item pos">Supports</span>
+        <span class="legend-item neg">Opposes</span>
+        <span class="legend-item neutral">Neutral</span>
+      </div>
+    </div>
+    <div class="highlighted-text">
+      {% for item in result.annotated_words %}
+        {% if item.type == 'pos_high' %}<span class="w-pos-high" title="SHAP: {{ item.value }}">{{ item.word }}</span>
+        {% elif item.type == 'pos_medium' %}<span class="w-pos-med" title="SHAP: {{ item.value }}">{{ item.word }}</span>
+        {% elif item.type == 'pos_low' %}<span class="w-pos-low">{{ item.word }}</span>
+        {% elif item.type == 'neg_high' %}<span class="w-neg-high" title="SHAP: {{ item.value }}">{{ item.word }}</span>
+        {% elif item.type == 'neg_medium' %}<span class="w-neg-med" title="SHAP: {{ item.value }}">{{ item.word }}</span>
+        {% else %}{{ item.word }}
+        {% endif %}&nbsp;
+      {% endfor %}
+    </div>
+  </div>
+  {% endif %}
+</div>
+{% endif %}
+
+<!-- ── RETAKE ── -->
+<div class="retake-row">
+  <a href="/analysis" class="btn-analyze" style="text-decoration:none;display:inline-flex">Try Text Analysis</a>
+  <a href="/quiz" class="btn-clear" style="text-decoration:none;display:inline-flex">Retake Quiz</a>
+  <a href="/openended" class="btn-clear" style="text-decoration:none;display:inline-flex">Open-ended</a>
+  <button onclick="clearResults()" class="btn-clear">Clear Results</button>
+</div>
+
+<script>
+function clearResults() {
+  fetch('/api/clear_result', { method: 'POST' })
+    .then(() => window.location.reload())
+    .catch(err => console.error(err));
+}
+</script>
+
+{% endif %}
+{% endblock %}

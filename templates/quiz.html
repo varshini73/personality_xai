@@ -1,0 +1,223 @@
+{% extends "base.html" %}
+{% block title %}Personality Quiz — PsycheAI{% endblock %}
+{% block content %}
+
+<div class="page-header">
+  <span class="hero-eyebrow">Method 2 of 3 · Mixed Quiz — MCQ + Scenarios</span>
+  <h1>Personality <em>Quiz</em></h1>
+  <p>20 agree/disagree statements + 5 real-life scenario questions. All 25 must be answered for an accurate Big Five analysis.</p>
+</div>
+
+<div class="quiz-progress">
+  <div class="quiz-progress-bar"><div class="quiz-progress-fill" id="progressFill" style="width:0%"></div></div>
+  <span id="progressText">0 / 25 answered</span>
+</div>
+
+<form id="quizForm">
+
+  <!-- ── Part 1: MCQ Agree/Disagree ── -->
+  <div class="quiz-part-header">
+    <span class="quiz-part-badge">Part 1</span>
+    Rate how much you agree — 1 (Strongly Disagree) → 5 (Strongly Agree)
+  </div>
+
+  <div class="quiz-section-label">Extraversion</div>
+
+  <div class="quiz-card" data-q="q1">
+    <div class="quiz-q-num">Q1</div>
+    <div class="quiz-q-text">I enjoy being the centre of attention at social events.</div>
+    <div class="quiz-scale">
+      <span class="scale-label">Strongly Disagree</span>
+      <div class="scale-options">
+        {% for v in [1,2,3,4,5] %}<label class="scale-option"><input type="radio" name="q1" value="{{ v }}" onchange="updateProgress()"/><span class="scale-circle">{{ v }}</span></label>{% endfor %}
+      </div>
+      <span class="scale-label">Strongly Agree</span>
+    </div>
+  </div>
+
+  <div class="quiz-card" data-q="q2">
+    <div class="quiz-q-num">Q2</div>
+    <div class="quiz-q-text">I prefer quiet evenings at home over going out to parties. <span class="reverse-tag">R</span></div>
+    <div class="quiz-scale">
+      <span class="scale-label">Strongly Disagree</span>
+      <div class="scale-options">
+        {% for v in [1,2,3,4,5] %}<label class="scale-option"><input type="radio" name="q2" value="{{ v }}" onchange="updateProgress()"/><span class="scale-circle">{{ v }}</span></label>{% endfor %}
+      </div>
+      <span class="scale-label">Strongly Agree</span>
+    </div>
+  </div>
+
+  <div class="quiz-card" data-q="q3">
+    <div class="quiz-q-num">Q3</div>
+    <div class="quiz-q-text">I find it easy to start conversations with strangers.</div>
+    <div class="quiz-scale">
+      <span class="scale-label">Strongly Disagree</span>
+      <div class="scale-options">
+        {% for v in [1,2,3,4,5] %}<label class="scale-option"><input type="radio" name="q3" value="{{ v }}" onchange="updateProgress()"/><span class="scale-circle">{{ v }}</span></label>{% endfor %}
+      </div>
+      <span class="scale-label">Strongly Agree</span>
+    </div>
+  </div>
+
+  <div class="quiz-card" data-q="q4">
+    <div class="quiz-q-num">Q4</div>
+    <div class="quiz-q-text">I often feel drained after spending time in large groups. <span class="reverse-tag">R</span></div>
+    <div class="quiz-scale">
+      <span class="scale-label">Strongly Disagree</span>
+      <div class="scale-options">
+        {% for v in [1,2,3,4,5] %}<label class="scale-option"><input type="radio" name="q4" value="{{ v }}" onchange="updateProgress()"/><span class="scale-circle">{{ v }}</span></label>{% endfor %}
+      </div>
+      <span class="scale-label">Strongly Agree</span>
+    </div>
+  </div>
+
+  <div class="quiz-section-label">Openness</div>
+
+  {% for q, text in [('q5','I enjoy exploring new ideas and thinking abstractly.'),('q6','I prefer familiar routines over new experiences. R'),('q7','I am curious about many different topics and domains.'),('q8','I rarely seek out new experiences or adventures. R')] %}
+  <div class="quiz-card" data-q="{{ q }}">
+    <div class="quiz-q-num">Q{{ loop.index + 4 }}</div>
+    <div class="quiz-q-text">{{ text.replace(' R','') }}{% if text.endswith(' R') %} <span class="reverse-tag">R</span>{% endif %}</div>
+    <div class="quiz-scale">
+      <span class="scale-label">Strongly Disagree</span>
+      <div class="scale-options">
+        {% for v in [1,2,3,4,5] %}<label class="scale-option"><input type="radio" name="{{ q }}" value="{{ v }}" onchange="updateProgress()"/><span class="scale-circle">{{ v }}</span></label>{% endfor %}
+      </div>
+      <span class="scale-label">Strongly Agree</span>
+    </div>
+  </div>
+  {% endfor %}
+
+  <div class="quiz-section-label">Conscientiousness</div>
+  {% for q, text in [('q9','I always complete tasks before starting new ones.'),('q10','I tend to procrastinate or delay important tasks. R'),('q11','I am very organized and keep things in order.'),('q12','I find it hard to stick to plans I have made. R')] %}
+  <div class="quiz-card" data-q="{{ q }}">
+    <div class="quiz-q-num">Q{{ loop.index + 8 }}</div>
+    <div class="quiz-q-text">{{ text.replace(' R','') }}{% if text.endswith(' R') %} <span class="reverse-tag">R</span>{% endif %}</div>
+    <div class="quiz-scale">
+      <span class="scale-label">Strongly Disagree</span>
+      <div class="scale-options">
+        {% for v in [1,2,3,4,5] %}<label class="scale-option"><input type="radio" name="{{ q }}" value="{{ v }}" onchange="updateProgress()"/><span class="scale-circle">{{ v }}</span></label>{% endfor %}
+      </div>
+      <span class="scale-label">Strongly Agree</span>
+    </div>
+  </div>
+  {% endfor %}
+
+  <div class="quiz-section-label">Agreeableness</div>
+  {% for q, text in [('q13','I genuinely care about others and their feelings.'),('q14','I can be critical and dismissive of others at times. R'),('q15','I enjoy helping others even when it inconveniences me.'),('q16','I sometimes put my own interests well above others. R')] %}
+  <div class="quiz-card" data-q="{{ q }}">
+    <div class="quiz-q-num">Q{{ loop.index + 12 }}</div>
+    <div class="quiz-q-text">{{ text.replace(' R','') }}{% if text.endswith(' R') %} <span class="reverse-tag">R</span>{% endif %}</div>
+    <div class="quiz-scale">
+      <span class="scale-label">Strongly Disagree</span>
+      <div class="scale-options">
+        {% for v in [1,2,3,4,5] %}<label class="scale-option"><input type="radio" name="{{ q }}" value="{{ v }}" onchange="updateProgress()"/><span class="scale-circle">{{ v }}</span></label>{% endfor %}
+      </div>
+      <span class="scale-label">Strongly Agree</span>
+    </div>
+  </div>
+  {% endfor %}
+
+  <div class="quiz-section-label">Neuroticism</div>
+  {% for q, text in [('q17','I often feel anxious or worried about things.'),('q18','I remain calm and stable under pressure. R'),('q19','I experience frequent mood changes throughout the day.'),('q20','I rarely feel emotionally down or sad. R')] %}
+  <div class="quiz-card" data-q="{{ q }}">
+    <div class="quiz-q-num">Q{{ loop.index + 16 }}</div>
+    <div class="quiz-q-text">{{ text.replace(' R','') }}{% if text.endswith(' R') %} <span class="reverse-tag">R</span>{% endif %}</div>
+    <div class="quiz-scale">
+      <span class="scale-label">Strongly Disagree</span>
+      <div class="scale-options">
+        {% for v in [1,2,3,4,5] %}<label class="scale-option"><input type="radio" name="{{ q }}" value="{{ v }}" onchange="updateProgress()"/><span class="scale-circle">{{ v }}</span></label>{% endfor %}
+      </div>
+      <span class="scale-label">Strongly Agree</span>
+    </div>
+  </div>
+  {% endfor %}
+
+  <!-- ── Part 2: Scenario Questions ── -->
+  <div class="quiz-part-header" style="margin-top:40px">
+    <span class="quiz-part-badge">Part 2</span>
+    Real-life scenarios — pick the option that best describes you
+  </div>
+
+  <div class="quiz-card scenario-card" data-q="q21">
+    <div class="quiz-q-num">Q21 · Scenario</div>
+    <div class="quiz-q-text">It's Friday evening. You have no plans. What do you most likely do?</div>
+    <div class="scenario-options">
+      <label class="scenario-option"><input type="radio" name="q21" value="5" onchange="updateProgress()"/><span class="scenario-btn">Call friends, organize something spontaneous</span></label>
+      <label class="scenario-option"><input type="radio" name="q21" value="4" onchange="updateProgress()"/><span class="scenario-btn">Join friends if someone invites me</span></label>
+      <label class="scenario-option"><input type="radio" name="q21" value="3" onchange="updateProgress()"/><span class="scenario-btn">Maybe go out, maybe stay in — depends on mood</span></label>
+      <label class="scenario-option"><input type="radio" name="q21" value="2" onchange="updateProgress()"/><span class="scenario-btn">Stay home but stay in touch with friends online</span></label>
+      <label class="scenario-option"><input type="radio" name="q21" value="1" onchange="updateProgress()"/><span class="scenario-btn">Relax alone with a book, show, or hobby</span></label>
+    </div>
+  </div>
+
+  <div class="quiz-card scenario-card" data-q="q22">
+    <div class="quiz-q-num">Q22 · Scenario</div>
+    <div class="quiz-q-text">At a party where you know very few people, you typically…</div>
+    <div class="scenario-options">
+      <label class="scenario-option"><input type="radio" name="q22" value="5" onchange="updateProgress()"/><span class="scenario-btn">Introduce myself to everyone — I love meeting new people</span></label>
+      <label class="scenario-option"><input type="radio" name="q22" value="4" onchange="updateProgress()"/><span class="scenario-btn">Chat with a few people I find interesting</span></label>
+      <label class="scenario-option"><input type="radio" name="q22" value="3" onchange="updateProgress()"/><span class="scenario-btn">Find one person I click with and stay with them</span></label>
+      <label class="scenario-option"><input type="radio" name="q22" value="2" onchange="updateProgress()"/><span class="scenario-btn">Stay near the few people I already know</span></label>
+      <label class="scenario-option"><input type="radio" name="q22" value="1" onchange="updateProgress()"/><span class="scenario-btn">Feel uncomfortable and look for a way to leave early</span></label>
+    </div>
+  </div>
+
+  <div class="quiz-card scenario-card" data-q="q23">
+    <div class="quiz-q-num">Q23 · Scenario</div>
+    <div class="quiz-q-text">Your manager offers you a project with no rules — complete creative freedom. You feel…</div>
+    <div class="scenario-options">
+      <label class="scenario-option"><input type="radio" name="q23" value="5" onchange="updateProgress()"/><span class="scenario-btn">Thrilled — I love exploring possibilities with no constraints</span></label>
+      <label class="scenario-option"><input type="radio" name="q23" value="4" onchange="updateProgress()"/><span class="scenario-btn">Excited but would set some structure for myself</span></label>
+      <label class="scenario-option"><input type="radio" name="q23" value="3" onchange="updateProgress()"/><span class="scenario-btn">Neutral — I can work either way</span></label>
+      <label class="scenario-option"><input type="radio" name="q23" value="2" onchange="updateProgress()"/><span class="scenario-btn">Slightly anxious — I prefer clearer guidelines</span></label>
+      <label class="scenario-option"><input type="radio" name="q23" value="1" onchange="updateProgress()"/><span class="scenario-btn">Stressed — I work best with clear structure</span></label>
+    </div>
+  </div>
+
+  <div class="quiz-card scenario-card" data-q="q24">
+    <div class="quiz-q-num">Q24 · Scenario</div>
+    <div class="quiz-q-text">You have a deadline tomorrow and a friend needs your help today. You…</div>
+    <div class="scenario-options">
+      <label class="scenario-option"><input type="radio" name="q24" value="5" onchange="updateProgress()"/><span class="scenario-btn">Finish my work first — deadlines come before everything</span></label>
+      <label class="scenario-option"><input type="radio" name="q24" value="4" onchange="updateProgress()"/><span class="scenario-btn">Help briefly but make sure I finish on time</span></label>
+      <label class="scenario-option"><input type="radio" name="q24" value="3" onchange="updateProgress()"/><span class="scenario-btn">Depends on how urgent each is</span></label>
+      <label class="scenario-option"><input type="radio" name="q24" value="2" onchange="updateProgress()"/><span class="scenario-btn">Help them and figure out how to manage my deadline</span></label>
+      <label class="scenario-option"><input type="radio" name="q24" value="1" onchange="updateProgress()"/><span class="scenario-btn">Help them fully — people come before tasks</span></label>
+    </div>
+  </div>
+
+  <div class="quiz-card scenario-card" data-q="q25">
+    <div class="quiz-q-num">Q25 · Scenario</div>
+    <div class="quiz-q-text">A colleague takes credit for your work. You…</div>
+    <div class="scenario-options">
+      <label class="scenario-option"><input type="radio" name="q25" value="5" onchange="updateProgress()"/><span class="scenario-btn">Address it directly and clearly right away</span></label>
+      <label class="scenario-option"><input type="radio" name="q25" value="4" onchange="updateProgress()"/><span class="scenario-btn">Bring it up privately but diplomatically</span></label>
+      <label class="scenario-option"><input type="radio" name="q25" value="3" onchange="updateProgress()"/><span class="scenario-btn">Feel upset but wait to see if it gets resolved</span></label>
+      <label class="scenario-option"><input type="radio" name="q25" value="2" onchange="updateProgress()"/><span class="scenario-btn">Drop hints hoping they realize</span></label>
+      <label class="scenario-option"><input type="radio" name="q25" value="1" onchange="updateProgress()"/><span class="scenario-btn">Let it go to avoid conflict</span></label>
+    </div>
+  </div>
+
+  <div id="quizError" class="error-box" style="display:none"></div>
+  <div id="quizLoading" class="loading-box" style="display:none">
+    <div class="spinner"></div>
+    <span>Scoring your responses across Big Five dimensions…</span>
+  </div>
+
+  <div class="actions" style="margin-top:32px">
+    <button type="button" class="btn-analyze" id="quizBtn" onclick="submitQuiz()">
+      <span class="btn-icon">⟳</span> Predict My Personality
+    </button>
+    <button type="button" class="btn-clear" onclick="resetQuiz()">Reset All</button>
+  </div>
+</form>
+
+<!-- Inline results -->
+<div id="results" style="display:none; margin-top:40px">
+  {% include '_results_panel.html' %}
+</div>
+
+{% endblock %}
+{% block scripts %}
+<script src="/static/quiz.js"></script>
+{% endblock %}

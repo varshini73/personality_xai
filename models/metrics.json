@@ -1,0 +1,27 @@
+{
+  "openness": {
+    "rmse": 0.2356,
+    "r2": 0.0
+  },
+  "conscientiousness": {
+    "rmse": 0.2572,
+    "r2": 0.1411
+  },
+  "extraversion": {
+    "rmse": 0.2885,
+    "r2": 0.1383
+  },
+  "agreeableness": {
+    "rmse": 0.2816,
+    "r2": 0.0785
+  },
+  "neuroticism": {
+    "rmse": 0.2659,
+    "r2": 0.1142
+  },
+  "_summary": {
+    "avg_rmse": 0.2658,
+    "avg_r2": 0.0944,
+    "accuracy": 0.5745
+  }
+}

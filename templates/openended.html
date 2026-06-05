@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+{% block title %}Open-ended — PsycheAI{% endblock %}
+{% block content %}
+
+<div class="page-header">
+  <span class="hero-eyebrow">Method 3 of 3 · Reflective Questions + SHAP</span>
+  <h1>Open-ended <em>Questions</em></h1>
+  <p>Answer 5 reflective questions in your own words. Your answers are combined and analyzed using the same TF-IDF + SHAP pipeline as the text analysis.</p>
+</div>
+
+<div class="oe-form" id="oeForm">
+  {% set qs = [
+    ('a1', 'How do you typically spend your free time? What activities bring you the most joy?'),
+    ('a2', 'Describe how you behave in social situations — do you seek them out or prefer to avoid them?'),
+    ('a3', 'How do you handle stress or difficult situations? Walk us through your thought process.'),
+    ('a4', 'What are you most passionate about and why? How does it shape your daily life?'),
+    ('a5', 'How do you make decisions — do you think deeply alone or talk it through with others?'),
+  ] %}
+
+  {% for aid, qtext in qs %}
+  <div class="oe-card">
+    <div class="oe-q-num">{{ loop.index }} / 5</div>
+    <div class="oe-q-text">{{ qtext }}</div>
+    <div class="oe-char-count" id="count_{{ aid }}">0 / 500</div>
+    <textarea
+      id="{{ aid }}"
+      class="oe-textarea"
+      placeholder="Write your answer here…"
+      maxlength="500"
+      oninput="updateOECount('{{ aid }}')"
+    ></textarea>
+  </div>
+  {% endfor %}
+
+  <div id="oeError" class="error-box" style="display:none"></div>
+  <div id="oeLoading" class="loading-box" style="display:none">
+    <div class="spinner"></div>
+    <span>Combining answers → TF-IDF → Logistic Regression → SHAP…</span>
+  </div>
+
+  <div class="actions">
+    <button class="btn-analyze" id="oeBtn" onclick="submitOpenEnded()">
+      <span class="btn-icon">⟳</span> Analyze My Answers
+    </button>
+    <button class="btn-clear" onclick="resetOE()">Clear All</button>
+  </div>
+</div>
+
+<div id="results" style="display:none">
+  {% include '_results_panel.html' %}
+</div>
+
+{% endblock %}
+{% block scripts %}
+<script src="/static/openended.js"></script>
+{% endblock %}

@@ -1,0 +1,27 @@
+{
+  "avg_rmse": 0.2642,
+  "avg_r2": 0.0945,
+  "beats_base_paper": false,
+  "per_trait": {
+    "openness": {
+      "rmse": 0.2235,
+      "r2": 0.0396
+    },
+    "conscientiousness": {
+      "rmse": 0.2581,
+      "r2": 0.1129
+    },
+    "extraversion": {
+      "rmse": 0.2902,
+      "r2": 0.1283
+    },
+    "agreeableness": {
+      "rmse": 0.2831,
+      "r2": 0.0791
+    },
+    "neuroticism": {
+      "rmse": 0.2659,
+      "r2": 0.1125
+    }
+  }
+}

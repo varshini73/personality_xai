@@ -1,0 +1,34 @@
+<!-- Personality Banner -->
+<div class="personality-banner">
+  <div>
+    <div class="banner-label">Personality Type</div>
+    <div class="personality-type" id="personalityType">—</div>
+    <div class="description-card" id="personalityDesc"></div>
+  </div>
+  <div class="personality-meta">
+    <div class="label">Model Confidence</div>
+    <div class="confidence-pill"><span id="confidenceScore">—</span>%</div>
+    <div class="prob-bars" id="probBars"></div>
+  </div>
+</div>
+
+<!-- Grid -->
+<div class="results-grid">
+  <div class="section-card">
+    <div class="section-title">Big Five Traits</div>
+    <div class="trait-list" id="traitList"></div>
+  </div>
+  <div class="section-card">
+    <div class="section-title">Key Words — SHAP</div>
+    <div id="shapWords"><p style="color:var(--muted);font-size:14px;">Available for text-based analysis only.</p></div>
+  </div>
+  <div class="section-card shap-section" id="annotatedSection" style="display:none">
+    <div class="section-title">Annotated Text</div>
+    <div class="shap-legend">
+      <span class="legend-item pos">Supports prediction</span>
+      <span class="legend-item neg">Opposes prediction</span>
+      <span class="legend-item neutral">Neutral</span>
+    </div>
+    <div class="highlighted-text" id="highlightedText"></div>
+  </div>
+</div>

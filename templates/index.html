@@ -1,0 +1,78 @@
+{% extends "base.html" %}
+{% block title %}PsycheAI — Explainable Personality Detection{% endblock %}
+{% block content %}
+
+<div class="hero">
+  <span class="hero-eyebrow">Explainable AI · Big Five · Real-time</span>
+  <h1>Discover your<br/><em>personality through text</em></h1>
+  <p>Three ways to explore your personality — free text analysis, a structured quiz, or open-ended reflection questions. Every prediction is explained with AI transparency.</p>
+</div>
+
+<div class="method-grid">
+  <a href="/analysis" class="method-card">
+    <div class="method-icon">✍</div>
+    <div class="method-content">
+      <div class="method-title">Text Analysis</div>
+      <div class="method-desc">Write freely — thoughts, opinions, anything. Our AI reads your natural language and shows exactly which words shaped the prediction using SHAP.</div>
+      <div class="method-tag">Best explainability</div>
+    </div>
+    <div class="method-arrow">→</div>
+  </a>
+
+  <a href="/quiz" class="method-card">
+    <div class="method-icon">◉</div>
+    <div class="method-content">
+      <div class="method-title">Personality Quiz</div>
+      <div class="method-desc">20 scientifically-grounded statements scored on a 5-point agreement scale. Based on the Big Five model used in academic research.</div>
+      <div class="method-tag">Most structured</div>
+    </div>
+    <div class="method-arrow">→</div>
+  </a>
+
+  <a href="/openended" class="method-card">
+    <div class="method-icon">💬</div>
+    <div class="method-content">
+      <div class="method-title">Open-ended Questions</div>
+      <div class="method-desc">Answer 5 reflective questions in your own words. Your combined answers are analyzed with TF-IDF + Logistic Regression + SHAP.</div>
+      <div class="method-tag">Most reflective</div>
+    </div>
+    <div class="method-arrow">→</div>
+  </a>
+</div>
+
+<div class="how-it-works">
+  <div class="section-title">How it works</div>
+  <div class="pipeline-steps">
+    <div class="pipe-step">
+      <div class="pipe-num">01</div>
+      <div class="pipe-label">Input Text</div>
+      <div class="pipe-desc">You write naturally. No special format needed.</div>
+    </div>
+    <div class="pipe-arrow">→</div>
+    <div class="pipe-step">
+      <div class="pipe-num">02</div>
+      <div class="pipe-label">TF-IDF</div>
+      <div class="pipe-desc">Text is converted to weighted word features.</div>
+    </div>
+    <div class="pipe-arrow">→</div>
+    <div class="pipe-step">
+      <div class="pipe-num">03</div>
+      <div class="pipe-label">Logistic Regression</div>
+      <div class="pipe-desc">Model predicts personality class with confidence.</div>
+    </div>
+    <div class="pipe-arrow">→</div>
+    <div class="pipe-step">
+      <div class="pipe-num">04</div>
+      <div class="pipe-label">SHAP</div>
+      <div class="pipe-desc">Every word's contribution is calculated and shown.</div>
+    </div>
+    <div class="pipe-arrow">→</div>
+    <div class="pipe-step">
+      <div class="pipe-num">05</div>
+      <div class="pipe-label">Result</div>
+      <div class="pipe-desc">Introvert / Extrovert / Ambivert + Big Five scores.</div>
+    </div>
+  </div>
+</div>
+
+{% endblock %}
